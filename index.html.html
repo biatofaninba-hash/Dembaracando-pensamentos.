@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desembaraçando Pensamentos | Sua Jornada Terapêutica Conectada</title>
+  <style>
+    :root {
+      --bg-main: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --primary: #2563EB;
+      --primary-dark: #1E40AF;
+      --secondary: #0D9488;
+      --accent: #F59E0B;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(37, 99, 235, 0.08);
+    }
+
+    .btn-accent {
+      background-color: var(--secondary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-accent:hover {
+      background-color: #0F766E;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section (Proposta de Valor Exclusiva Antecipada) */
+    .hero {
+      padding: 4.5rem 5% 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #DBEAFE;
+      color: var(--primary-dark);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p.uvp {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Visual App Mockup / Interactive Preview */
+    .mockup-container {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      border-radius: 24px;
+      padding: 1.5rem;
+      color: #F8FAFC;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+      border: 4px solid #334155;
+      position: relative;
+    }
+
+    .mockup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: #94A3B8;
+    }
+
+    .mockup-card {
+      background: #1E293B;
+      border-left: 4px solid var(--accent);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.85rem;
+    }
+
+    .mockup-card.ia {
+      border-left-color: var(--secondary);
+      background: rgba(13, 148, 136, 0.15);
+    }
+
+    .mockup-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .mockup-card.ia .mockup-tag {
+      color: #2DD4BF;
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      font-weight: 800;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Infographic: Como Funciona */
+    .infographic-bg {
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      max-width: 100%;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .step-card {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    /* Recursos e Benefícios */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-box {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .feature-box h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .feature-box p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Planos & Demo Banner */
+    .pricing-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border-radius: 24px;
+      padding: 3.5rem 2.5rem;
+      text-align: center;
+      margin: 2rem auto;
+    }
+
+    .pricing-banner h2 {
+      font-size: 2.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .pricing-banner p {
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+
+    .price-cards {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .price-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 1.5rem 2rem;
+      border-radius: 16px;
+      min-width: 260px;
+      text-align: left;
+    }
+
+    .price-pill strong {
+      font-size: 1.5rem;
+      display: block;
+      margin: 0.35rem 0;
+    }
+
+    /* Contato & Footer */
+    .contact-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: var(--bg-card);
+      padding: 3rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.85rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: #0F172A;
+      color: #94A3B8;
+      padding: 3rem 5%;
+      margin-top: 4rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    /* Modal / Feedback message */
+    #toast {
+      visibility: hidden;
+      min-width: 280px;
+      background-color: #0F172A;
+      color: #fff;
+      text-align: center;
+      border-radius: 8px;
+      padding: 16px;
+      position: fixed;
+      z-index: 200;
+      right: 30px;
+      bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    #toast.show {
+      visibility: visible;
+    }
+
+    @media (max-width: 850px) {
+      .hero, .contact-section {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGAÇÃO -->
+  <header>
+    <a href="#" class="logo">🧠 Desembaraçando Pensamentos</a>
+    <nav class="nav-links">
+      <a href="#como-funciona">Como Funciona</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#planos">Planos</a>
+      <a href="#contato" class="btn btn-primary" style="padding: 0.5rem 1.1rem; color: white;">Agendar Demo</a>
+    </nav>
+  </header>
+
+  <!-- HERO: PROPOSTA DE VALOR EXCLUSIVA ANTECIPADA -->
+  <div class="hero">
+    <div>
+      <span class="badge">✨ Tecnologia com IA para Saúde Mental</span>
+      <h1>A terapia não termina quando <span>você sai do consultório.</span></h1>
+      <p class="uvp">
+        <strong>Proposta de Valor Exclusiva:</strong> Um aplicativo inteligente que ajuda pacientes a compreender emoções e praticar os aprendizados da terapia no dia a dia — conectando registros cotidianos e exercícios personalizados diretamente ao seu psicólogo.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contato" class="btn btn-primary">Solicitar Demonstração Gratuita</a>
+        <a href="#planos" class="btn btn-outline">Conhecer Planos</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <strong>+18,5%</strong>
+          <span>Crescimento na busca por terapia</span>
+        </div>
+        <div class="stat-item">
+          <strong>IA Integrada</strong>
+          <span>Conexão automática de gatilhos</span>
+        </div>
+        <div class="stat-item">
+          <strong>Piloto SP</strong>
+          <span>Disponível para clínicas e autônomos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISUAL INTERATIVO DO PROTÓTIPO (BASEADO NO PDF) -->
+    <div class="mockup-container">
+      <div class="mockup-header">
+        <span>📱 Painel da Jornada Terapêutica</span>
+        <span>15:41 • Conectado</span>
+      </div>
+      <div class="mockup-card">
+        <span class="mockup-tag">Registro Rápido do Paciente</span>
+        <strong>"Sensação de esgotamento após reunião"</strong>
+        <p style="font-size: 0.85rem; color: #CBD5E1; margin-top: 0.3rem;">
+          Gatilho identificado no ambiente de trabalho • 15:40
+        </p>
+      </div>
+      <div class="mockup-card ia">
+        <span class="mockup-tag">🤖 Análise & Conexão por IA</span>
+        <strong>Padrão detectado (3ª ocorrência no mês)</strong>
+        <p style="font-size: 0.85rem; color: #E2E8F0; margin-top: 0.3rem;">
+          Sugestão de exercício: <em>Respiração guiada + Questionamento Socrático</em>. Pauta adicionada para a próxima sessão.
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+        <button onclick="simularAcao('Exercício prático iniciado!')" class="btn btn-accent" style="width: 100%; font-size: 0.85rem; padding: 0.6rem;">
+          ▶ Fazer Exercício Agora
+        </button>
+        <button onclick="simularAcao('Pauta enviada ao psicólogo!')" class="btn btn-outline" style="width: 100%; font-size: 0.85rem; padding: 0.6rem; color: #93C5FD; border-color: #93C5FD;">
+          📤 Enviar Pauta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFOGRÁFICO VISUAL: COMO FUNCIONA -->
+  <section id="como-funciona" class="infographic-bg">
+    <div class="section-header">
+      <h2>Como desembaraçamos a jornada em 4 passos</h2>
+      <p>Transformamos anotações soltas e esquecidas em evolução clínica visível entre uma sessão e outra.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Registro no Momento Real</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Sentiu ansiedade ou um gatilho no trabalho? O paciente registra a emoção em segundos no app, sem precisar de cadernos soltos.
+        </p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Mapa Mental com IA</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Nossa Inteligência Artificial cruza os novos relatos com o histórico do paciente e identifica padrões repetitivos automaticamente.
+        </p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Exercícios Personalizados</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          O app recomenda atividades práticas alinhadas à abordagem do psicólogo para o paciente agir na hora em que a crise acontece.
+        </p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Sessões Mais Profundas</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          O psicólogo visualiza o painel de evolução antes da consulta, otimizando o tempo de atendimento com dados reais da semana.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPAIS RECURSOS E BENEFÍCIOS -->
+  <section id="recursos">
+    <div class="section-header">
+      <h2>Benefícios claros para quem cuida e para quem é cuidado</h2>
+      <p>Desenvolvido com foco em autonomia emocional, organização visual e privacidade (LGPD).</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-box">
+        <span class="feature-icon">🧩</span>
+        <h3>Mapa Mental da Jornada</h3>
+        <p>Visualize conexões entre situações atuais, gatilhos do cotidiano e aprendizados das sessões anteriores em um único painel intuitivo.</p>
+      </div>
+      <div class="feature-box">
+        <span class="feature-icon">👩‍⚕️</span>
+        <h3>Painel do Psicólogo Autônomo</h3>
+        <p>Acompanhe facilmente quais exercícios o paciente concluiu, receba perguntas enviadas para a próxima sessão e personalize tarefas por perfil.</p>
+      </div>
+      <div class="feature-box">
+        <span class="feature-icon">🔒</span>
+        <h3>Segurança & Ética (LGPD)</h3>
+        <p>Arquitetura moderna (React Native + Supabase) com proteção rigorosa de dados sensíveis e controle total de compartilhamento pelo paciente.</p>
+      </div>
+      <div class="feature-box">
+        <span class="feature-icon">🎯</span>
+        <h3>Fim da Repetição de Padrões</h3>
+        <p>Chega de chegar na terapia e esquecer o que aconteceu na semana. Transforme insights da consulta em hábitos reais no dia a dia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMADA PARA COMPRA / DEMO / PILOTO -->
+  <section id="planos">
+    <div class="pricing-banner">
+      <h2>Pronto para transformar o acompanhamento terapêutico?</h2>
+      <p>Comece gratuitamente ou participe do nosso programa piloto em São Paulo e Grande SP com suporte dedicado da equipe fundadora.</p>
+      
+      <div class="price-cards">
+        <div class="price-pill">
+          <span style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">Para Pacientes</span>
+          <strong>Freemium (R$ 0)</strong>
+          <span style="font-size: 0.9rem; opacity: 0.9;">Diário emocional, registro de gatilhos e acesso aos exercícios enviados pelo seu psicólogo.</span>
+        </div>
+        <div class="price-pill" style="background: rgba(255, 255, 255, 0.22); border-color: #FFFFFF;">
+          <span style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">Para Psicólogos Autônomos</span>
+          <strong>R$ 47,00 / mês</strong>
+          <span style="font-size: 0.9rem; opacity: 0.9;">Gestão visual ilimitada de pacientes, mapa de padrões com IA e biblioteca de tarefas.</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="#contato" class="btn btn-accent" style="font-size: 1.05rem; padding: 0.9rem 2rem;">Assinar Plano Profissional</a>
+        <a href="#contato" class="btn" style="background: white; color: var(--primary-dark); font-size: 1.05rem; padding: 0.9rem 2rem;">Entrar no Piloto Gratuito (SP)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="contact-section">
+      <div>
+        <span class="badge">Fale Conosco</span>
+        <h2 style="font-size: 1.9rem; margin-bottom: 1rem;">Agende uma demonstração ou tire suas dúvidas</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+          Quer testar o protótipo no seu consultório ou levar o <strong>Desembaraçando Pensamentos</strong> para sua clínica? Nossa equipe responde em até 24 horas.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.95rem;">
+          <div>📍 <strong>Base Operacional:</strong> São Paulo e Grande São Paulo – SP (Universidade Anhembi Morumbi)</div>
+          <div>📧 <strong>E-mail Comercial:</strong> contato@desembaracandopensamentos.com.br</div>
+          <div>📱 <strong>WhatsApp / Suporte Piloto:</strong> (11) 99999-3392</div>
+          <div>📲 <strong>Disponibilidade:</strong> Web App, Google Play e App Store</div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="enviarFormulario(event)">
+        <input type="text" placeholder="Seu nome completo" required>
+        <input type="email" placeholder="Seu melhor e-mail" required>
+        <select required>
+          <option value="">Selecione seu perfil...</option>
+          <option value="psicologo">Sou Psicólogo(a) Autônomo(a) - Quero testar</option>
+          <option value="paciente">Sou Paciente - Quero acesso antecipado</option>
+          <option value="clinica">Clínica / Instituição de Ensino</option>
+          <option value="investidor">Mentor / Investidor</option>
+        </select>
+        <textarea rows="3" placeholder="Como podemos ajudar você?" required></textarea>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Solicitação de Demonstração</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="footer-content">
+      <div>
+        <strong style="color: white; font-size: 1.1rem;">🧠 Desembaraçando Pensamentos</strong>
+        <p style="margin-top: 0.5rem; max-width: 380px;">
+          Conectando pacientes e psicólogos para organizar a jornada terapêutica com empatia, ciência e inteligência artificial.
+        </p>
+      </div>
+      <div>
+        <strong style="color: white;">Equipe Fundadora (Startup 3392)</strong>
+        <p style="margin-top: 0.5rem;">
+          Beatriz Toffanin (CEO) • Ana Paula Silva (CMO) • Guilherme Mian (Relações Públicas)
+        </p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+          Projeto desenvolvido no programa Wadhwani Foundation • São Paulo, SP.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast">Mensagem enviada!</div>
+
+  <script>
+    function simularAcao(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = "✅ " + msg;
+      toast.className = "show";
+      setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+    }
+
+    function enviarFormulario(e) {
+      e.preventDefault();
+      simularAcao("Solicitação recebida! Entraremos em contato em breve.");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
